@@ -7,17 +7,21 @@ const _facturXApi = (function () {
   'use strict';
 
   /* =========================================================================
-   * 1. Liens partenaires centralisés (URLs officielles propres par défaut)
+   * 1. Liens partenaires centralisés (liens affiliés approuvés + URLs officielles)
    * ========================================================================= */
 
   const PARTNER_LINKS = Object.freeze({
     pennylane: 'https://www.pennylane.com/fr',
     indy: 'https://www.indy.fr/',
-    tiime: 'https://www.tiime.fr/',
-    qonto: 'https://qonto.com/fr',
+    tiime:
+      'https://lb.affilae.com/r/?p=651c0d1e40e2d575f87b3b27&af=1340&lp=https%3A%2F%2Fwww.tiime.fr%2Ffacturation-electronique-2026%3Futm_source%3Dother%26utm_medium%3Daffiliation%26utm_campaign%3DValidateur%2520Factur-X%25202026-2027%26ae%3D1340%26program_id%3D651c0d1e40e2d575f87b3b27%26program_name%3DTiime',
+    qonto:
+      'https://lb.affilae.com/r/?p=5ce4f2a2b6302009e29d84f3&af=3593&lp=https%3A%2F%2Fqonto.com%2Ffr%3Futm_medium%3Daffilaefr%26utm_source%3Daffiliate%26utm_campaign%3Dvalidateur-factur-x-2026-2027',
     shine: 'https://www.shine.fr/',
-    abby: 'https://www.abby.fr/',
-    legalplace: 'https://www.legalplace.fr/',
+    abby:
+      'https://lb.affilae.com/r/?p=620239042458145515dfbb22&af=1170&lp=https%3A%2F%2Fabby.fr%2F%3Futm_campaign%3Daffiliation%26utm_medium%3Dpartner%26utm_source%3DValidateur%2520Factur-X%25202026-2027',
+    legalplace:
+      'https://www.legalplace.fr/?utm_source=affilae&utm_medium=partner&utm_campaign=Validateur%20Factur-X%202026-2027&ae=1900',
   });
 
   /**
