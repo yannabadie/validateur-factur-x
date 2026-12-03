@@ -1,14 +1,579 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Validateur Factur-X gratuit — déplacé vers FacturKit 2027</title>
-  <link rel="canonical" href="https://yannabadie.github.io/facturkit-2027/audit-facture-gratuit.html">
-  <meta http-equiv="refresh" content="0; url=https://yannabadie.github.io/facturkit-2027/audit-facture-gratuit.html">
-  <meta name="robots" content="noindex, follow">
-  <script>location.replace("https://yannabadie.github.io/facturkit-2027/audit-facture-gratuit.html");</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validateur Factur-X 2026–2027 (EN 16931 + règles France) — 100 % navigateur</title>
+  <meta
+    name="description"
+    content="Pré-contrôleur Factur-X gratuit et open-source (EN 16931 / Factur-X 1.09.2 + règles France 2026–2027). Analyse 100 % locale dans le navigateur, sans envoi de fichier ni cookie."
+  >
+  <link rel="canonical" href="https://yannabadie.github.io/validateur-factur-x/">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23163a6b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%23ffffff'%3EFX%3C/text%3E%3C/svg%3E"
+  >
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <p>Cette page a déménagé : <a href="https://yannabadie.github.io/facturkit-2027/audit-facture-gratuit.html">Validateur Factur-X gratuit</a> sur FacturKit 2027.</p>
+  <a class="skip-link" href="#validateur">Aller directement au validateur</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="https://yannabadie.github.io/validateur-factur-x/">
+        <span class="brand__mark" aria-hidden="true">FX</span>
+        <span>Validateur Factur-X 2026–2027</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="#validateur">Validateur</a>
+        <a href="#calendrier-2026-2027">Calendrier</a>
+        <a href="#mentions-2026">Mentions</a>
+        <a href="#franchise-293b">Franchise 293 B</a>
+        <a href="#regles-en16931">Règles EN 16931</a>
+        <a href="#plateformes-agreees">Plateformes agréées</a>
+        <a href="#confidentialite">Confidentialité</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <p class="hero__eyebrow">Norme EN 16931 · Factur-X 1.09.2 · Réforme France 2026–2027</p>
+      <h1>Pré-contrôleur Factur-X gratuit, exécuté à 100&nbsp;% dans votre navigateur</h1>
+      <p class="hero__lead">
+        Vérifiez instantanément un fichier XML CII (UN/CEFACT D16B) ou un PDF Factur-X : profil
+        détecté, identifiants SIREN et TVA FR, équilibre arithmétique HT/TVA/TTC, franchise en base
+        art.&nbsp;293&nbsp;B et mentions légales françaises 2026–2027.
+      </p>
+      <ul class="trust-strip">
+        <li><span class="trust-dot" aria-hidden="true"></span>Aucun fichier envoyé sur Internet</li>
+        <li><span class="trust-dot" aria-hidden="true"></span>Zéro cookie, zéro traceur, zéro CDN</li>
+        <li><span class="trust-dot" aria-hidden="true"></span>Open-source sous licence MIT</li>
+      </ul>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===================================================================
+         SECTION 1 : PRÉ-CONTRÔLEUR FACTUR-X 100 % NAVIGATEUR
+         =================================================================== -->
+    <section id="validateur" class="section" aria-labelledby="heading-validateur">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__kicker">Outil de pré-contrôle local</p>
+          <h2 id="heading-validateur">Analyser une facture Factur-X (.xml ou .pdf)</h2>
+          <p class="section__intro">
+            Pour un fichier PDF, le navigateur extrait localement le flux embarqué
+            <code>factur-x.xml</code> ou <code>zugferd-invoice.xml</code> (décompression
+            <code>/FlateDecode</code> native) et signale clairement tout PDF simple dépourvu de
+            données structurées.
+          </p>
+        </div>
+
+        <div class="validator-shell">
+          <div id="dropzone" class="dropzone" aria-describedby="dropzone-hint">
+            <p class="dropzone__title">Déposez votre facture .xml ou .pdf ici</p>
+            <p id="dropzone-hint" class="dropzone__hint">
+              Traitement intégralement local en mémoire · XML CII D16B (max 10&nbsp;Mo) ou PDF/A-3
+              Factur-X (max 25&nbsp;Mo)
+            </p>
+            <input
+              id="file-input"
+              class="sr-only"
+              type="file"
+              accept=".xml,.pdf,application/xml,text/xml,application/pdf"
+            >
+            <div class="dropzone__actions">
+              <button id="btn-select-file" class="btn btn--primary" type="button">
+                Sélectionner un fichier (.xml ou .pdf)
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-bar">
+            <span class="demo-bar__label">Démonstration immédiate en 1 clic :</span>
+            <div class="demo-bar__buttons">
+              <button id="btn-demo-valid" class="btn btn--secondary" type="button">
+                Tester une facture conforme (EN 16931)
+              </button>
+              <button id="btn-demo-invalid" class="btn btn--secondary" type="button">
+                Tester une facture avec anomalies (TVA / SIREN / mentions)
+              </button>
+            </div>
+          </div>
+
+          <details class="paste-details">
+            <summary>Ou coller directement le contenu XML CII</summary>
+            <div class="paste-details__body">
+              <label for="xml-paste-input" class="sr-only">Contenu XML Factur-X</label>
+              <textarea
+                id="xml-paste-input"
+                class="xml-textarea"
+                placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#10;&lt;rsm:CrossIndustryInvoice ...&gt;"
+                spellcheck="false"
+              ></textarea>
+              <div>
+                <button id="btn-validate-paste" class="btn btn--primary" type="button">
+                  Contrôler le XML collé
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <div id="validation-results" class="validation-results" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="scope-grid" aria-label="Périmètre des contrôles exécutés">
+          <div class="scope-item">
+            <h3>Sécurité &amp; profil</h3>
+            <p>
+              Rejet anti-XXE (<code>&lt;!DOCTYPE</code> / <code>&lt;!ENTITY</code>) et détection
+              <code>BT-24</code> : MINIMUM, BASIC WL, BASIC, EN 16931, EXTENDED.
+            </p>
+          </div>
+          <div class="scope-item">
+            <h3>Identifiants France</h3>
+            <p>
+              <code>BT-1</code>, <code>BT-2</code> (format 102), <code>BT-3</code> (380/381/386),
+              <code>BT-5</code>, SIREN 9 chiffres (clé de Luhn) et clé TVA FR DGFiP.
+            </p>
+          </div>
+          <div class="scope-item">
+            <h3>Arithmétique BR-CO</h3>
+            <p>
+              Contrôle à <code>0,01&nbsp;€</code> près de <code>BR-CO-10</code>,
+              <code>BR-CO-13</code>, <code>BR-CO-14</code>, <code>BR-CO-15</code> et
+              <code>BR-CO-16</code>.
+            </p>
+          </div>
+          <div class="scope-item">
+            <h3>TVA 293 B &amp; mentions FR</h3>
+            <p>
+              Cohérence franchise en base (<code>E</code>, TVA <code>0,00</code>,
+              <code>VATEX-FR-FRANCHISE</code>) et vigilance indemnité 40&nbsp;€, pénalités de
+              retard, nature d’opération.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2 : CALENDRIER LÉGAL & REPÈRES PRATIQUES TPE / PME
+         =================================================================== -->
+    <section id="calendrier-2026-2027" class="section section--alt" aria-labelledby="heading-calendrier">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__kicker">Repères réglementaires France</p>
+          <h2 id="heading-calendrier">Calendrier légal 2026–2027 &amp; repères pratiques TPE/PME</h2>
+          <p class="section__intro">
+            Cadre fixé par l’article&nbsp;91 de la loi de finances pour 2024 et complété par la loi
+            de finances pour 2026 (article&nbsp;123). L’obligation concerne toutes les entreprises
+            établies en France assujetties à la TVA, y compris en franchise en base.
+          </p>
+        </div>
+
+        <div class="timeline-grid">
+          <article class="milestone-card">
+            <span class="milestone-card__date">En vigueur depuis le 1er septembre 2026</span>
+            <h3>Réception obligatoire pour toutes les entreprises</h3>
+            <p>
+              Toutes les entreprises assujetties à la TVA en France (grandes entreprises, ETI, PME,
+              TPE et micro-entreprises) sont soumises depuis le 1er septembre 2026 à l’obligation de
+              <strong>réception</strong> des factures électroniques via une Plateforme Agréée
+              (ex-PDP). Depuis cette même date, les <strong>grandes entreprises et ETI</strong> sont
+              tenues à l’émission obligatoire et à l’<em>e-reporting</em>.
+            </p>
+          </article>
+
+          <article class="milestone-card milestone-card--secondary">
+            <span class="milestone-card__date">1er septembre 2027</span>
+            <h3>Émission obligatoire pour les PME, TPE et micro-entreprises</h3>
+            <p>
+              Les <strong>PME, TPE et micro-entreprises</strong> doivent émettre leurs factures B2B
+              domestiques au format électronique structuré (<strong>Factur-X, UBL ou CII</strong>)
+              et transmettre leurs données de transaction B2C / internationales
+              (<em>e-reporting</em>), selon la loi de finances pour 2024 (art.&nbsp;91).
+            </p>
+          </article>
+        </div>
+
+        <aside class="sanctions-box" aria-labelledby="heading-sanctions">
+          <h3 id="heading-sanctions">Sanctions fiscales encourues</h3>
+          <ul class="sanctions-list">
+            <li>
+              <strong>15&nbsp;€ par mention obligatoire omise ou inexacte</strong> sur une facture
+              (CGI art.&nbsp;1737&nbsp;II), plafonné à <strong>25&nbsp;%</strong> du montant de la
+              facture.
+            </li>
+            <li>
+              <strong>50&nbsp;€ par facture non émise au format électronique structuré</strong>
+              (LFI 2026 art.&nbsp;123), plafonné à <strong>15&nbsp;000&nbsp;€ par an</strong>.
+            </li>
+          </ul>
+        </aside>
+
+        <div class="guide-grid">
+          <!-- Ancre #checklist-2027 -->
+          <article id="checklist-2027" class="guide-block">
+            <h3>Checklist opérationnelle TPE, PME &amp; micro-entreprises (2026–2027)</h3>
+            <p>
+              Quatre actions concrètes pour sécuriser votre conformité en réception (en vigueur
+              depuis le 1er septembre 2026) puis préparer la bascule en émission structurée
+              (1er septembre 2027) :
+            </p>
+            <ol>
+              <li>
+                <strong>Vérifier ou choisir une Plateforme Agréée (ex-PDP)</strong>, obligatoire en
+                réception depuis le 1er septembre 2026, pour inscrire votre SIREN dans l’annuaire
+                central de réception.
+              </li>
+              <li>
+                <strong>Fiabiliser votre base clients B2B</strong> : collecter le numéro SIREN (9
+                chiffres) et l’adresse de livraison de chaque client professionnel français.
+              </li>
+              <li>
+                <strong>Mettre à jour vos modèles de factures</strong> : catégorie d’opération,
+                indemnité forfaitaire de 40&nbsp;€, pénalités de retard et mention art.&nbsp;293&nbsp;B
+                si vous êtes en franchise en base.
+              </li>
+              <li>
+                <strong>Valider un échantillon réel Factur-X</strong> (profil <code>EN 16931</code>)
+                avant mise en production pour éliminer les écarts d’arrondi et de TVA.
+              </li>
+            </ol>
+          </article>
+
+          <!-- Ancre #mentions-2026 -->
+          <article id="mentions-2026" class="guide-block">
+            <h3>Mentions obligatoires françaises 2026–2027</h3>
+            <p>
+              En plus des mentions classiques du Code de commerce et du CGI, quatre mentions issues
+              du décret n°&nbsp;2022-1299 s’imposent dans le cadre de la facturation électronique :
+            </p>
+            <ul>
+              <li>
+                <strong>Numéro SIREN du client B2B</strong> (<code>BT-47</code>, 9 chiffres, clé de
+                Luhn contrôlée).
+              </li>
+              <li>
+                <strong>Nature de l’opération</strong> : livraison de biens, prestation de services
+                ou opération mixte (catégories <code>B1</code>, <code>S1</code>, <code>M1</code>…).
+              </li>
+              <li>
+                <strong>Adresse de livraison des biens</strong> lorsqu’elle diffère de l’adresse de
+                facturation du client.
+              </li>
+              <li>
+                <strong>Option TVA d’après les débits</strong> si le prestataire a exercé cette
+                option auprès de l’administration fiscale.
+              </li>
+              <li>
+                <strong>Mentions B2B permanentes</strong> : indemnité forfaitaire de recouvrement de
+                <strong>40&nbsp;€</strong> (<code>art. D. 441-5 C. com.</code>), taux des pénalités
+                de retard et conditions d’escompte (<code>art. L. 441-9 C. com.</code>).
+              </li>
+            </ul>
+          </article>
+
+          <!-- Ancre #franchise-293b -->
+          <article id="franchise-293b" class="guide-block">
+            <h3>Franchise en base de TVA (art.&nbsp;293&nbsp;B du CGI) en Factur-X</h3>
+            <p>
+              Les micro-entrepreneurs et petites structures non redevables de la TVA sont soumis à
+              la réception électronique depuis le 1er septembre 2026 et à l’émission obligatoire à
+              compter du 1er septembre 2027. Leur XML Factur-X doit respecter une codification
+              stricte :
+            </p>
+            <ul>
+              <li>
+                <code>CategoryCode = E</code> (exonéré de taxe) sur les lignes et la ventilation
+                <code>ApplicableTradeTax</code>.
+              </li>
+              <li>
+                Montant de TVA (<code>CalculatedAmount</code> et <code>TaxTotalAmount</code>)
+                strictement égal à <code>0.00</code>, et taux à <code>0</code>.
+              </li>
+              <li>
+                Code d’exonération <code>VATEX-FR-FRANCHISE</code> dans
+                <code>ExemptionReasonCode</code> et motif légal
+                <em>«&nbsp;TVA non applicable, art.&nbsp;293&nbsp;B du CGI&nbsp;»</em> dans
+                <code>ExemptionReason</code>.
+              </li>
+              <li>
+                Le champ <code>BT-31</code> (TVA intracommunautaire vendeur) peut être omis pour une
+                facture domestique en franchise en base.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Ancre #regles-en16931 -->
+          <article id="regles-en16931" class="guide-block">
+            <h3>Règles arithmétiques EN 16931 (BR-CO) &amp; profils Factur-X</h3>
+            <p>
+              Les rejets techniques les plus fréquents proviennent d’écarts de centimes entre les
+              lignes et les totaux d’en-tête (tolérance vérifiée : <code>0,01&nbsp;€</code>) :
+            </p>
+            <ul>
+              <li><code>BR-CO-10</code> : somme des montants nets de lignes = <code>LineTotalAmount</code> (<code>BT-106</code>).</li>
+              <li><code>BR-CO-13</code> : <code>TaxBasisTotalAmount</code> (HT) = lignes − remises + frais = somme des bases TVA.</li>
+              <li><code>BR-CO-14</code> : <code>TaxTotalAmount</code> (TVA) = somme des TVA ventilées par taux.</li>
+              <li><code>BR-CO-15</code> : <code>GrandTotalAmount</code> (TTC) = HT + TVA.</li>
+              <li><code>BR-CO-16</code> : <code>DuePayableAmount</code> (net à payer) = TTC − acomptes + arrondi.</li>
+            </ul>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption class="sr-only">Comparatif des 5 profils Factur-X</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Profil</th>
+                    <th scope="col">Détail lignes</th>
+                    <th scope="col">Usage France 2026–2027</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>MINIMUM</code> / <code>BASIC WL</code></td>
+                    <td>En-tête uniquement</td>
+                    <td>Insuffisant pour la facturation B2B structurée complète</td>
+                  </tr>
+                  <tr>
+                    <td><code>BASIC</code></td>
+                    <td>Lignes simplifiées</td>
+                    <td>Cas simples compatibles socle EN 16931</td>
+                  </tr>
+                  <tr>
+                    <td><code>EN 16931</code></td>
+                    <td>Complet (norme UE)</td>
+                    <td>Profil de référence recommandé pour les TPE/PME</td>
+                  </tr>
+                  <tr>
+                    <td><code>EXTENDED</code></td>
+                    <td>États avancés / EDI</td>
+                    <td>Secteurs spécifiques, remises complexes, multi-livraisons</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3 : PLATEFORMES AGRÉÉES (EX-PDP) & SOLUTIONS DE FACTURATION
+         =================================================================== -->
+    <section id="plateformes-agreees" class="section" aria-labelledby="heading-plateformes">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__kicker">Panorama des solutions françaises</p>
+          <h2 id="heading-plateformes">
+            Plateformes Agréées (ex-PDP) &amp; logiciels de facturation TPE/PME
+          </h2>
+          <p class="section__intro">
+            Un validateur local permet de pré-contrôler vos fichiers, mais la transmission officielle
+            des factures B2B en 2026–2027 passe obligatoirement par une Plateforme Agréée ou un
+            logiciel raccordé. Voici un panorama factuel par profil d’entreprise.
+          </p>
+        </div>
+
+        <p class="transparency-note">
+          Outil gratuit sous licence MIT, exécuté à 100&nbsp;% dans votre navigateur sans envoi de
+          fichier. Certains liens vers des logiciels de gestion peuvent être affiliés, sans surcoût
+          pour vous.
+        </p>
+
+        <article class="partner-featured">
+          <div class="partner-featured__content">
+            <span class="partner-tag">TPE / PME &amp; cabinets comptables</span>
+            <h3>Pennylane</h3>
+            <p class="partner-target">Cible : TPE, PME en croissance et cabinets d’expertise comptable</p>
+            <p class="partner-desc">
+              Plateforme financière et comptable tout-en-un (immatriculée PDP) combinant facturation
+              Factur-X, achats fournisseurs, rapprochement bancaire et collaboration en temps réel
+              avec l’expert-comptable.
+            </p>
+          </div>
+          <div>
+            <a
+              class="btn btn--primary"
+              data-partner="pennylane"
+              href="https://www.pennylane.com/fr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Découvrir Pennylane
+            </a>
+          </div>
+        </article>
+
+        <div class="partner-grid">
+          <article class="partner-card">
+            <div>
+              <h3>Indy</h3>
+              <p class="partner-target">Indépendants, professions libérales, SASU / EURL</p>
+              <p class="partner-desc">
+                Gestion comptable automatisée, facturation électronique et déclarations fiscales
+                pensées pour les indépendants et petites sociétés de services.
+              </p>
+            </div>
+            <a
+              class="partner-card__cta"
+              data-partner="indy"
+              href="https://www.indy.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Site officiel Indy
+            </a>
+          </article>
+
+          <article class="partner-card">
+            <div>
+              <h3>Tiime</h3>
+              <p class="partner-target">TPE, dirigeants et cabinets partenaires</p>
+              <p class="partner-desc">
+                Outil de facturation (immatriculé PDP) relié au compte professionnel et à la
+                collecte des justificatifs, adapté aux TPE accompagnées par un cabinet.
+              </p>
+            </div>
+            <a
+              class="partner-card__cta"
+              data-partner="tiime"
+              href="https://www.tiime.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Site officiel Tiime
+            </a>
+          </article>
+
+          <article class="partner-card">
+            <div>
+              <h3>Qonto</h3>
+              <p class="partner-target">Indépendants, TPE et PME multi-équipes</p>
+              <p class="partner-desc">
+                Compte professionnel intégrant la création de factures conformes, le suivi des
+                encaissements et la pré-comptabilité fournisseurs.
+              </p>
+            </div>
+            <a
+              class="partner-card__cta"
+              data-partner="qonto"
+              href="https://qonto.com/fr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Site officiel Qonto
+            </a>
+          </article>
+
+          <article class="partner-card">
+            <div>
+              <h3>Shine</h3>
+              <p class="partner-target">Micro-entreprises, freelances et petites sociétés</p>
+              <p class="partner-desc">
+                Compte pro et assistant administratif réunissant devis, facturation, calcul des
+                cotisations et export comptable simplifié.
+              </p>
+            </div>
+            <a
+              class="partner-card__cta"
+              data-partner="shine"
+              href="https://www.shine.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Site officiel Shine
+            </a>
+          </article>
+
+          <article class="partner-card">
+            <div>
+              <h3>Abby</h3>
+              <p class="partner-target">Micro-entrepreneurs et prestataires en franchise 293 B</p>
+              <p class="partner-desc">
+                Logiciel de facturation et suivi URSSAF dédié aux micro-entreprises, avec gestion
+                des mentions de franchise en base et préparation Factur-X.
+              </p>
+            </div>
+            <a
+              class="partner-card__cta"
+              data-partner="abby"
+              href="https://www.abby.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Site officiel Abby
+            </a>
+          </article>
+
+          <article class="partner-card">
+            <div>
+              <h3>LegalPlace</h3>
+              <p class="partner-target">Créateurs d’entreprise, TPE et indépendants</p>
+              <p class="partner-desc">
+                Accompagnement juridique (création, modifications statutaires) complété par des
+                outils administratifs et comptables pour démarrer sereinement.
+              </p>
+            </div>
+            <a
+              class="partner-card__cta"
+              data-partner="legalplace"
+              href="https://www.legalplace.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Site officiel LegalPlace
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       SECTION 4 : PIED DE PAGE CONFIDENTIALITÉ & OPEN-SOURCE
+       =================================================================== -->
+  <footer id="confidentialite" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Confidentialité par conception</h2>
+          <ul>
+            <li><strong>0 transfert réseau</strong> : vos factures XML et PDF ne quittent jamais votre navigateur.</li>
+            <li><strong>0 cookie et 0 traceur</strong> : aucun script tiers, aucun CDN, aucune police distante.</li>
+            <li><strong>Protection anti-XXE</strong> : blocage systématique des déclarations DTD / entités XML.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open-source &amp; périmètre</h2>
+          <p>
+            Code source publié sous <strong>licence MIT</strong> par Yann Abadie sur
+            <a
+              href="https://github.com/yannabadie/validateur-factur-x"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github.com/yannabadie/validateur-factur-x
+            </a>.
+          </p>
+          <p>
+            Cet outil est un pré-contrôleur technique indépendant fondé sur les spécifications
+            publiques EN 16931 / Factur-X 1.09.2. Il ne se substitue pas à la validation officielle
+            d’une Plateforme Agréée (ex-PDP) ni à un conseil juridique ou fiscal.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Yann Abadie — Licence MIT</span>
+        <span>100&nbsp;% local navigateur · Conformité RGPD sans bandeau cookies</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./validator.js"></script>
 </body>
 </html>
