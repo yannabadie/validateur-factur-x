@@ -11,7 +11,8 @@ const _facturXApi = (function () {
    * ========================================================================= */
 
   const PARTNER_LINKS = Object.freeze({
-    pennylane: 'https://www.pennylane.com/fr',
+    pennylane:
+      'https://lb.affilae.com/r/?p=608019f0b27a1f2e0480a96d&af=885&lp=https%3A%2F%2Fwww.pennylane.com%2Ffr%3Futm_source%3Dafl%26utm_campaign%3Dpennylane-fr%26utm_medium%3Dvalidateur-factur-x-2026-2027',
     indy: 'https://www.indy.fr/',
     tiime:
       'https://lb.affilae.com/r/?p=651c0d1e40e2d575f87b3b27&af=1340&lp=https%3A%2F%2Fwww.tiime.fr%2Ffacturation-electronique-2026%3Futm_source%3Dother%26utm_medium%3Daffiliation%26utm_campaign%3DValidateur%2520Factur-X%25202026-2027%26ae%3D1340%26program_id%3D651c0d1e40e2d575f87b3b27%26program_name%3DTiime',
